@@ -1,0 +1,255 @@
+/*
+ * Everything Derot hides, grouped like the popup. content.js lists the
+ * switched-off features in <html data-derot-off="...">; the rest apply.
+ */
+
+/* ---- Home ---- */
+
+html:not([data-derot-off~="hideHomeFeed"]) ytd-browse[page-subtype="home"] {
+  display: none !important;
+}
+
+html:not([data-derot-off~="hideHomeShorts"]) ytd-browse[page-subtype="home"] :is(
+  ytd-reel-shelf-renderer,
+  ytd-rich-shelf-renderer[is-shorts],
+  ytd-rich-section-renderer:has(a[href^="/shorts/"]),
+  grid-shelf-view-model:has(a[href^="/shorts/"]),
+  ytd-rich-item-renderer:has(a[href^="/shorts/"]),
+  ytd-video-renderer:has(a[href^="/shorts/"]),
+  ytd-grid-video-renderer:has(a[href^="/shorts/"]),
+  yt-lockup-view-model:has(a[href^="/shorts/"])
+) {
+  display: none !important;
+}
+
+html:not([data-derot-off~="hideHomeTopics"]) ytd-browse[page-subtype="home"] :is(
+  ytd-feed-filter-chip-bar-renderer,
+  chip-bar-view-model
+) {
+  display: none !important;
+}
+
+/* ---- Subscriptions ---- */
+
+html:not([data-derot-off~="hideSubscriptionsShorts"]) ytd-browse[page-subtype="subscriptions"] :is(
+  ytd-reel-shelf-renderer,
+  ytd-rich-shelf-renderer[is-shorts],
+  ytd-rich-section-renderer:has(a[href^="/shorts/"]),
+  grid-shelf-view-model:has(a[href^="/shorts/"]),
+  ytd-rich-item-renderer:has(a[href^="/shorts/"]),
+  ytd-video-renderer:has(a[href^="/shorts/"]),
+  ytd-grid-video-renderer:has(a[href^="/shorts/"]),
+  yt-lockup-view-model:has(a[href^="/shorts/"])
+) {
+  display: none !important;
+}
+
+html:not([data-derot-off~="hideSubscriptionsMostRelevant"]) ytd-browse[page-subtype="subscriptions"] ytd-rich-section-renderer:has(ytd-rich-shelf-renderer:not([is-shorts])) {
+  display: none !important;
+}
+
+html:not([data-derot-off~="hideSubscriptionsLive"]) ytd-browse[page-subtype="subscriptions"] :is(
+  ytd-rich-item-renderer:has(.ytBadgeShapeThumbnailLive, .ytBadgeShapeLive, [overlay-style="LIVE"]),
+  ytd-video-renderer:has(.ytBadgeShapeThumbnailLive, .ytBadgeShapeLive, [overlay-style="LIVE"])
+) {
+  display: none !important;
+}
+
+/* ---- Search. content.js marks the Shorts filter button ---- */
+
+html:not([data-derot-off~="hideSearchShorts"]) ytd-search :is(
+  ytd-reel-shelf-renderer,
+  ytd-rich-shelf-renderer[is-shorts],
+  ytd-rich-section-renderer:has(a[href^="/shorts/"]),
+  grid-shelf-view-model:has(a[href^="/shorts/"]),
+  ytd-rich-item-renderer:has(a[href^="/shorts/"]),
+  ytd-video-renderer:has(a[href^="/shorts/"]),
+  ytd-grid-video-renderer:has(a[href^="/shorts/"]),
+  yt-lockup-view-model:has(a[href^="/shorts/"]),
+  yt-chip-cloud-chip-renderer[data-derot-shorts]
+) {
+  display: none !important;
+}
+
+html:not([data-derot-off~="hideSearchSuggestedGroups"]) ytd-search :is(
+  ytd-shelf-renderer,
+  grid-shelf-view-model:not(:has(a[href^="/shorts/"]))
+) {
+  display: none !important;
+}
+
+html:not([data-derot-off~="hideSearchLive"]) ytd-search :is(
+  ytd-rich-item-renderer:has(.ytBadgeShapeThumbnailLive, .ytBadgeShapeLive, [overlay-style="LIVE"]),
+  ytd-video-renderer:has(.ytBadgeShapeThumbnailLive, .ytBadgeShapeLive, [overlay-style="LIVE"])
+) {
+  display: none !important;
+}
+
+/* ---- Watching a video ---- */
+
+html:not([data-derot-off~="hideRelatedVideos"]) ytd-watch-flexy :is(
+  #related,
+  ytd-watch-next-secondary-results-renderer
+) {
+  display: none !important;
+}
+
+html:not([data-derot-off~="hideRelatedShorts"]) ytd-watch-flexy :is(
+  ytd-reel-shelf-renderer,
+  ytd-rich-shelf-renderer[is-shorts],
+  ytd-rich-section-renderer:has(a[href^="/shorts/"]),
+  grid-shelf-view-model:has(a[href^="/shorts/"]),
+  ytd-rich-item-renderer:has(a[href^="/shorts/"]),
+  ytd-video-renderer:has(a[href^="/shorts/"]),
+  ytd-grid-video-renderer:has(a[href^="/shorts/"]),
+  yt-lockup-view-model:has(a[href^="/shorts/"])
+) {
+  display: none !important;
+}
+
+html:not([data-derot-off~="hideFullscreenSuggestions"]) .ytp-fullscreen-grid {
+  display: none !important;
+}
+
+html:not([data-derot-off~="hideEndCards"]) .ytp-ce-element {
+  display: none !important;
+}
+
+html:not([data-derot-off~="hideEndSuggestions"]) .html5-endscreen {
+  display: none !important;
+}
+
+/* The "up next" countdown holds the Cancel button, so hide it only when
+   autoplay is being turned off too */
+html:not([data-derot-off~="hideEndSuggestions"]):not([data-derot-off~="disableAutoplay"])
+  .ytp-autonav-endscreen-countdown-overlay {
+  display: none !important;
+}
+
+html:not([data-derot-off~="hideInfoCards"]) :is(
+  .ytp-cards-teaser,
+  .ytp-cards-button
+) {
+  display: none !important;
+}
+
+html:not([data-derot-off~="hideComments"]) ytd-watch-flexy :is(
+  ytd-comments,
+  ytd-comments-entry-point-header-renderer,
+  ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-comments-section"]
+) {
+  display: none !important;
+}
+
+html:not([data-derot-off~="hideLiveChat"]) ytd-watch-flexy :is(
+  #chat,
+  #chat-container
+) {
+  display: none !important;
+}
+
+html:not([data-derot-off~="hideMerch"]) ytd-watch-flexy :is(
+  ytd-merch-shelf-renderer,
+  ytd-ticket-shelf-renderer,
+  #shopping-timely-shelf,
+  ytd-product-list-renderer
+) {
+  display: none !important;
+}
+
+/* ---- Channels ---- */
+
+html:not([data-derot-off~="hideChannelShorts"]) ytd-browse[page-subtype="channels"] :is(
+  ytd-reel-shelf-renderer,
+  ytd-rich-shelf-renderer[is-shorts],
+  ytd-rich-section-renderer:has(a[href^="/shorts/"]),
+  grid-shelf-view-model:has(a[href^="/shorts/"]),
+  ytd-rich-item-renderer:has(a[href^="/shorts/"]),
+  ytd-video-renderer:has(a[href^="/shorts/"]),
+  ytd-grid-video-renderer:has(a[href^="/shorts/"]),
+  yt-lockup-view-model:has(a[href^="/shorts/"]),
+  yt-tab-shape[tab-title="Shorts"]
+) {
+  display: none !important;
+}
+
+html:not([data-derot-off~="hideChannelFeaturedVideo"]) ytd-browse[page-subtype="channels"] ytd-channel-video-player-renderer {
+  display: none !important;
+}
+
+html:not([data-derot-off~="hidePostComments"]) ytd-browse ytd-comments {
+  display: none !important;
+}
+
+/* ---- Thumbnails. content.js swaps in the video frames ---- */
+
+html:not([data-derot-off~="thumbnailGrayscale"]) :is(
+  img[src*="ytimg.com/vi"],
+  img[src*="ytimg.com/an_webp"],
+  [style*="ytimg.com/vi"],
+  ytd-video-preview
+) {
+  filter: grayscale(var(--derot-grayscale)) !important;
+}
+
+/* Frames can have black bars built in, so fill the box to crop them */
+img[data-derot-original] {
+  object-fit: cover !important;
+}
+
+/* Suggestions inside the player use backgrounds, so just blank them */
+html:not([data-derot-off~="replaceThumbnails"]) :is(
+  .ytp-ce-covering-image,
+  .ytp-modern-videowall-still-image
+) {
+  background-image: none !important;
+}
+
+/* ---- Menu and top bar ---- */
+
+html:not([data-derot-off~="hideMenuShorts"]) :is(
+  ytd-guide-entry-renderer:has(a[title="Shorts"]),
+  ytd-mini-guide-entry-renderer[aria-label="Shorts"]
+) {
+  display: none !important;
+}
+
+html:not([data-derot-off~="hideMenuExplore"]) ytd-guide-entry-renderer:is(
+  :has(a[href^="/gaming"]),
+  :has(a[href^="/playables"]),
+  :has(a[href^="/podcasts"]),
+  :has(a[href^="/feed/charts"]),
+  :has(a[href^="/feed/trending"]),
+  :has(a[href^="/feed/storefront"]),
+  :has(a[href^="/channel/UC-9-kyTW8ZkZNDHQJ6FgpwQ"])
+) {
+  display: none !important;
+}
+
+html:not([data-derot-off~="hideMenuDots"]) ytd-guide-entry-renderer #newness-dot {
+  display: none !important;
+}
+
+html:not([data-derot-off~="hideMenuDots"])
+  ytd-guide-entry-renderer[line-end-style="dot"] .guide-entry-badge {
+  display: none !important;
+}
+
+html:not([data-derot-off~="hideNotificationBell"]) ytd-notification-topbar-button-renderer {
+  display: none !important;
+}
+
+/* ---- Everywhere else ---- */
+
+html:not([data-derot-off~="hideOtherShorts"]) ytd-browse:not([page-subtype="home"], [page-subtype="subscriptions"], [page-subtype="channels"]) :is(
+  ytd-reel-shelf-renderer,
+  ytd-rich-shelf-renderer[is-shorts],
+  ytd-rich-section-renderer:has(a[href^="/shorts/"]),
+  grid-shelf-view-model:has(a[href^="/shorts/"]),
+  ytd-rich-item-renderer:has(a[href^="/shorts/"]),
+  ytd-video-renderer:has(a[href^="/shorts/"]),
+  ytd-grid-video-renderer:has(a[href^="/shorts/"]),
+  yt-lockup-view-model:has(a[href^="/shorts/"])
+) {
+  display: none !important;
+}

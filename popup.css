@@ -1,0 +1,214 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #1b1f1d);
+  --text: light-dark(#1b2420, #e8eeeb);
+  --muted: light-dark(#5a6862, #9daca5);
+  --line: light-dark(#dfe5e2, #333b37);
+  --off: light-dark(#7d8a84, #6d7a74);
+  --on: light-dark(#23795c, #45a684);
+}
+
+body {
+  width: 320px;
+  margin: 0;
+  padding: 16px;
+  box-sizing: border-box;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.4 system-ui, sans-serif;
+}
+
+h1 {
+  margin: 0;
+  font-size: 18px;
+}
+
+details {
+  border-top: 1px solid var(--line);
+}
+
+h1 + #sections {
+  margin-top: 10px;
+}
+
+summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin: 0 4px;
+  border: solid var(--muted);
+  border-width: 0 1.5px 1.5px 0;
+  rotate: 45deg;
+}
+
+details[open] summary::after {
+  rotate: 225deg;
+}
+
+.count {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+details label:last-child {
+  padding-bottom: 14px;
+}
+
+details > label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0;
+  cursor: pointer;
+}
+
+small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+#sections [type="checkbox"] {
+  appearance: none;
+  flex: none;
+  position: relative;
+  width: 36px;
+  height: 20px;
+  margin: 0;
+  border-radius: 10px;
+  background: var(--off);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+#sections [type="checkbox"]::before {
+  content: "";
+  position: absolute;
+  inset: 3px auto auto 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  transition: translate 0.15s;
+}
+
+#sections [type="checkbox"]:checked {
+  background: var(--on);
+}
+
+#sections [type="checkbox"]:checked::before {
+  translate: 16px;
+}
+
+input:focus-visible,
+button:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--on);
+  outline-offset: 2px;
+}
+
+.slider {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  padding: 7px 0;
+}
+
+.slider output {
+  font-variant-numeric: tabular-nums;
+}
+
+.slider small,
+.slider input {
+  grid-column: 1 / -1;
+}
+
+.slider input {
+  width: 100%;
+  margin: 8px 0 0;
+  accent-color: var(--on);
+  cursor: pointer;
+}
+
+.buttons {
+  display: flex;
+  gap: 8px;
+}
+
+#sections + .buttons {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+button {
+  flex: 1;
+  padding: 7px 10px;
+  border: 1px solid var(--off);
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--line);
+}
+
+.panel p {
+  margin: 0;
+}
+
+.panel:not([hidden]) {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--off);
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font: 12px/1.4 ui-monospace, monospace;
+  resize: vertical;
+}
+
+#status {
+  margin: 12px 0 0;
+}
+
+#undo {
+  margin-top: 8px;
+}
+
+#status:empty {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #sections [type="checkbox"],
+  #sections [type="checkbox"]::before {
+    transition: none;
+  }
+}

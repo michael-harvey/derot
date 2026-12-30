@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Derot for YouTube</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <h1>Derot</h1>
+    <div id="sections"></div>
+    <div class="buttons">
+      <button id="export" type="button" aria-expanded="false" aria-controls="export-panel">Export</button>
+      <button id="import" type="button" aria-expanded="false" aria-controls="import-panel">Import</button>
+    </div>
+    <div id="export-panel" class="panel" hidden>
+      <div class="buttons">
+        <button id="save-file" type="button">Save file</button>
+        <button id="copy-text" type="button">Copy as text</button>
+      </div>
+    </div>
+    <form id="import-panel" class="panel" hidden>
+      <p>This replaces all your current settings.</p>
+      <button id="choose-file" type="button">Choose file</button>
+      <input id="file" type="file" accept=".json,application/json" hidden>
+      <label for="code">Or paste settings</label>
+      <textarea id="code" rows="4" spellcheck="false"></textarea>
+      <button>Import pasted settings</button>
+    </form>
+    <p id="status" role="status"></p>
+    <button id="undo" type="button" hidden>Undo import</button>
+    <script src="features.js"></script>
+    <script src="sharing.js"></script>
+    <script src="index.js"></script>
+  </body>
+</html>
